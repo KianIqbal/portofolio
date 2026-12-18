@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-monochrome",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.js",
+    "preview": "vite preview",
+    "optimize:images": "node scripts/optimize-images.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.5",
+    "glob": "^11.0.0",
+    "sharp": "^0.33.5",
+    "vite": "^5.4.0"
+  }
+}

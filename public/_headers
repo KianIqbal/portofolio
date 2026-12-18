@@ -1,0 +1,33 @@
+# Netlify Headers for Performance
+# https://docs.netlify.com/configure-builds/file-based-configuration/#headers
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Cache static assets aggressively
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fonts
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
+# Images
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML - no cache, always revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Service Worker (if added later)
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+
+# Compression hints (Netlify auto-compresses)
+# Brotli and Gzip handled automatically

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio Creative Developer & Designer - Monochrome Edition">
+  <title>KianIqbal | Creative Developer & Designer</title>
+
+  <!-- Preconnect for fonts & critical third-party -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts: Syne Variable (Display) + Inter Variable (Body) - single file each.
+       NOTE: font file URLs are served from the CSS below; do not hardcode
+       gstatic file URLs in preload links (version bumps 404 silently). -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Syne:opsz,wght@8..60,400..800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Syne:opsz,wght@8..60,400..800&display=swap"></noscript>
+
+  <!-- Critical CSS inlined (will be extracted by Vite) -->
+  <link rel="stylesheet" href="/src/styles/critical.css">
+
+  <!-- Non-critical CSS (loaded async) -->
+  <link rel="preload" as="style" href="/src/styles/main.css" onload="this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/src/styles/main.css"></noscript>
+</head>
+<body>
+  <!-- Noise Texture Overlay -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Custom Cursor (desktop only) -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Memuat portofolio">
+    <div class="preloader__content">
+      <h1 class="preloader__name" id="preloaderName" aria-hidden="true"></h1>
+      <p class="preloader__role" id="preloaderRole" aria-hidden="true">Creative Developer & Designer</p>
+      <div class="preloader__progress" aria-hidden="true">
+        <div class="preloader__progress-bar" id="preloaderProgress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Navigasi utama">
+    <a href="#" class="navbar__logo" aria-label="Beranda">KI</a>
+
+    <ul class="navbar__nav" role="menubar">
+      <li role="none"><a href="#about" class="navbar__link" role="menuitem">About</a></li>
+      <li role="none"><a href="#skills" class="navbar__link" role="menuitem">Skills</a></li>
+      <li role="none"><a href="#projects" class="navbar__link" role="menuitem">Projects</a></li>
+      <li role="none"><a href="#experience" class="navbar__link" role="menuitem">Experience</a></li>
+      <li role="none"><a href="#contact" class="navbar__link" role="menuitem">Contact</a></li>
+    </ul>
+
+    <button class="navbar__menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileNav">
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+    <nav>
+      <a href="#about" class="mobile-nav__link">About</a>
+      <a href="#skills" class="mobile-nav__link">Skills</a>
+      <a href="#projects" class="mobile-nav__link">Projects</a>
+      <a href="#experience" class="mobile-nav__link">Experience</a>
+      <a href="#contact" class="mobile-nav__link">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <main id="mainContent" style="opacity: 0; visibility: hidden;">
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero__content">
+          <h1 class="hero__name" id="heroTitle" aria-hidden="true">
+            <span class="line" data-text="Kian"></span>
+            <span class="line" data-text="Iqbal"></span>
+          </h1>
+          <p class="hero__role" id="heroRole">Creative Developer & Designer</p>
+          <a href="#contact" class="hero__cta btn btn--light">
+            Mulai Proyek
+            <svg class="hero__cta-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hero__scroll" aria-hidden="true">
+          <span>Scroll</span>
+          <div class="hero__scroll-arrow"></div>
+        </div>
+      </div>
+
+      <!-- Marquee -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__inner" id="marqueeInner" data-text="Creative Developer & Designer"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-number reveal">01</p>
+          <h2 class="section-title section-title--inverted reveal reveal-delay-1" id="aboutTitle">About Me</h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__image reveal reveal-delay-2">
+            <img
+              src="/assets/img/about-placeholder.svg"
+              alt="Foto profil Kian iqbal"
+              width="600"
+              height="800"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+
+          <div class="about__bio reveal reveal-delay-3">
+            <p class="bio__text">
+              Saya adalah <span class="bio__highlight">Creative Developer & Designer</span>
+              dengan fokus pada menciptakan pengalaman digital yang elegan, fungsional,
+              dan berkesan. Memadukan desain editorial yang ketat dengan teknologi modern.
+            </p>
+            <p class="bio__text">
+              Dengan pendekatan <span class="bio__highlight">minimalist namun ekspresif</span>,
+              saya membangun website dan aplikasi yang tidak hanya indah dilihat,
+              tetapi juga performa tinggi dan aksesibel untuk semua pengguna.
+            </p>
+
+            <div class="about__stats">
+              <div class="stat reveal reveal-delay-4">
+                <div class="stat__value" data-count="5">0</div>
+                <div class="stat__label">Tahun Pengalaman</div>
+              </div>
+              <div class="stat reveal reveal-delay-5">
+                <div class="stat__value" data-count="42">0</div>
+                <div class="stat__label">Project Selesai</div>
+              </div>
+              <div class="stat reveal reveal-delay-6">
+                <div class="stat__value" data-count="28">0</div>
+                <div class="stat__label">Klien Puas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="skills" id="skills" aria-labelledby="skillsTitle">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-number reveal">02</p>
+          <h2 class="section-title reveal reveal-delay-1" id="skillsTitle">Skills & Services</h2>
+        </header>
+
+        <div class="skills__list" role="list">
+          <article class="skill-item reveal reveal-delay-1" role="listitem">
+            <span class="skill-item__number">01</span>
+            <h3 class="skill-item__name">Creative Development</h3>
+            <p class="skill-item__desc">Membangun website interaktif performa tinggi dengan animasi halus, WebGL, dan teknologi modern.</p>
+          </article>
+
+          <article class="skill-item reveal reveal-delay-2" role="listitem">
+            <span class="skill-item__number">02</span>
+            <h3 class="skill-item__name">UI/UX Design</h3>
+            <p class="skill-item__desc">Mendesain antarmuka yang intuitif, estetis, dan berpusat pada pengguna dengan sistem desain yang skalabel.</p>
+          </article>
+
+          <article class="skill-item reveal reveal-delay-3" role="listitem">
+            <span class="skill-item__number">03</span>
+            <h3 class="skill-item__name">Motion Design</h3>
+            <p class="skill-item__desc">Menciptakan micro-interactions dan animasi kompleks yang meningkatkan UX tanpa mengorbankan performa.</p>
+          </article>
+
+          <article class="skill-item reveal reveal-delay-4" role="listitem">
+            <span class="skill-item__number">04</span>
+            <h3 class="skill-item__name">Design Systems</h3>
+            <p class="skill-item__desc">Membangun sistem desain komprehensif: token, komponen, dokumentasi, dan governance untuk tim besar.</p>
+          </article>
+
+          <article class="skill-item reveal reveal-delay-5" role="listitem">
+            <span class="skill-item__number">05</span>
+            <h3 class="skill-item__name">Frontend Architecture</h3>
+            <p class="skill-item__desc">Arsitektur frontend yang maintainable: TypeScript, React/Next.js, state management, testing, CI/CD.</p>
+          </article>
+
+          <article class="skill-item reveal reveal-delay-6" role="listitem">
+            <span class="skill-item__number">06</span>
+            <h3 class="skill-item__name">Creative Consulting</h3>
+            <p class="skill-item__desc">Strategi digital, auditas UX, code review, dan mentoring tim untuk mengangkat kualitas produk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-number reveal">03</p>
+          <h2 class="section-title section-title--inverted reveal reveal-delay-1" id="projectsTitle">Selected Works</h2>
+        </header>
+
+        <div class="projects__grid" role="list">
+          <!-- Project 1 - Featured -->
+          <article class="project-card project-card--featured reveal reveal-delay-1" role="listitem">
+            <a href="#" class="project-card__link" aria-label="Lihat detail project E-Commerce Platform"></a>
+            <img
+              class="project-card__image"
+              src="/assets/img/project-1-placeholder.svg"
+              alt="E-Commerce Platform - Dashboard preview"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="project-card__overlay">
+              <span class="project-card__category">Web App / 2024</span>
+              <h3 class="project-card__title">E-Commerce Platform</h3>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="project-card project-card--tall reveal reveal-delay-2" role="listitem">
+            <a href="#" class="project-card__link" aria-label="Lihat detail project Brand Identity"></a>
+            <img
+              class="project-card__image"
+              src="/assets/img/project-2-placeholder.svg"
+              alt="Brand Identity - Visual system"
+              width="600"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="project-card__overlay">
+              <span class="project-card__category">Branding / 2024</span>
+              <h3 class="project-card__title">Brand Identity System</h3>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="project-card project-card--wide reveal reveal-delay-3" role="listitem">
+            <a href="#" class="project-card__link" aria-label="Lihat detail project SaaS Dashboard"></a>
+            <img
+              class="project-card__image"
+              src="/assets/img/project-3-placeholder.svg"
+              alt="SaaS Dashboard - Analytics interface"
+              width="1000"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="project-card__overlay">
+              <span class="project-card__category">SaaS / 2023</span>
+              <h3 class="project-card__title">Analytics Dashboard</h3>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="project-card reveal reveal-delay-4" role="listitem">
+            <a href="#" class="project-card__link" aria-label="Lihat detail project Mobile App"></a>
+            <img
+              class="project-card__image"
+              src="/assets/img/project-4-placeholder.svg"
+              alt="Mobile App - Onboarding flow"
+              width="600"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="project-card__overlay">
+              <span class="project-card__category">Mobile / 2023</span>
+              <h3 class="project-card__title">Fitness App</h3>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="project-card reveal reveal-delay-5" role="listitem">
+            <a href="#" class="project-card__link" aria-label="Lihat detail project Portfolio Site"></a>
+            <img
+              class="project-card__image"
+              src="/assets/img/project-5-placeholder.svg"
+              alt="Portfolio Site - Creative layout"
+              width="600"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="project-card__overlay">
+              <span class="project-card__category">Personal / 2024</span>
+              <h3 class="project-card__title">Artist Portfolio</h3>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="project-card project-card--wide reveal reveal-delay-6" role="listitem">
+            <a href="#" class="project-card__link" aria-label="Lihat detail project Design System"></a>
+            <img
+              class="project-card__image"
+              src="/assets/img/project-6-placeholder.svg"
+              alt="Design System - Component library"
+              width="1000"
+              height="500"
+              loading="lazy"
+              decoding="async"
+            >
+            <div class="project-card__overlay">
+              <span class="project-card__category">System / 2024</span>
+              <h3 class="project-card__title">Design System v2</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section class="experience" id="experience" aria-labelledby="experienceTitle">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-number reveal">04</p>
+          <h2 class="section-title reveal reveal-delay-1" id="experienceTitle">Experience</h2>
+        </header>
+
+        <div class="experience__timeline">
+          <article class="experience__item reveal reveal-delay-1">
+            <div class="experience__marker" aria-hidden="true"></div>
+            <time class="experience__date" datetime="2022-03">Mar 2022 – Present</time>
+            <h3 class="experience__role">Senior Creative Developer</h3>
+            <p class="experience__company">Digital Agency — Jakarta</p>
+            <p class="experience__desc">Memimpin pengembangan frontend untuk klien enterprise. Mengarsitektur design system, mentoring tim junior, dan mengoptimalkan Core Web Vitals hingga skor 95+.</p>
+          </article>
+
+          <article class="experience__item reveal reveal-delay-2">
+            <div class="experience__marker" aria-hidden="true"></div>
+            <time class="experience__date" datetime="2020-06">Jun 2020 – Feb 2022</time>
+            <h3 class="experience__role">Frontend Developer</h3>
+            <p class="experience__company">SaaS Startup — Bandung</p>
+            <p class="experience__desc">Membangun dashboard analytics real-time dengan React, TypeScript, dan WebSocket. Mengimplementasikan micro-frontend architecture dan design tokens.</p>
+          </article>
+
+          <article class="experience__item reveal reveal-delay-3">
+            <div class="experience__marker" aria-hidden="true"></div>
+            <time class="experience__date" datetime="2019-01">Jan 2019 – May 2020</time>
+            <h3 class="experience__role">UI/UX Designer</h3>
+            <p class="experience__company">Creative Studio — Surabaya</p>
+            <p class="experience__desc">Mendesain produk digital untuk brand fashion & tech. Membangun design system, prototyping interaktif, dan melakukan usability testing berkelanjutan.</p>
+          </article>
+
+          <article class="experience__item reveal reveal-delay-4">
+            <div class="experience__marker" aria-hidden="true"></div>
+            <time class="experience__date" datetime="2017-08">Aug 2017 – Dec 2018</time>
+            <h3 class="experience__role">Junior Web Developer</h3>
+            <p class="experience__company">Web Agency — Yogyakarta</p>
+            <p class="experience__desc">Pengembangan website CMS (WordPress, Craft), landing page performa tinggi, dan email template responsif. Dasar kuat HTML/CSS/JavaScript vanilla.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <h2 class="contact__heading reveal reveal-delay-1" id="contactTitle">Let's Work Together</h2>
+
+        <div class="contact__center">
+          <a href="mailto:hello@kianiqbal.com" class="contact__email reveal reveal-delay-2">
+            hello@kianiqbal.com
+            <svg class="contact__email-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+
+          <div class="contact__social reveal reveal-delay-3" role="list" aria-label="Media sosial">
+            <a href="https://linkedin.com" class="contact__social-link" role="listitem" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://github.com" class="contact__social-link" role="listitem" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://twitter.com" class="contact__social-link" role="listitem" aria-label="Twitter / X" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com" class="contact__social-link" role="listitem" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+
+          <p class="contact__copyright reveal reveal-delay-4">© 2024 Kian Iqbal. Dibangun dengan ketelitian.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lenis Smooth Scroll (preloaded) -->
+  <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js">
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+
+  <!-- Main JS Module -->
+  <script type="module" src="/src/scripts/main.js"></script>
+</body>
+</html>
